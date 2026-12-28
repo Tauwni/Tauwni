@@ -7,7 +7,7 @@ import { NetlifyDB } from '@netlify/database-dev'
 
 const racine = fileURLToPath(new URL('..', import.meta.url))
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 
 export async function demarrer({ port = 0, dossier } = {}) {
   const base = new NetlifyDB({ directory: dossier, logger: () => {} })

@@ -54,7 +54,7 @@ export function accueil() {
     : vide('Tout est prêt', 'Ajoute ta première prestation, passée ou à venir. Le client est créé en même temps.', bouton('nouvelle-prestation', 'Ajouter une prestation'))}`
   const aVenir = etat.jobs.filter((j) => !j.done && j.date >= auj)
   const oubliees = etat.jobs.filter((j) => !j.done && j.date < auj)
-  return html`<div class="bilan">
+  return html`<img class="voiture" src="voiture.jpg" alt="" width="1000" height="582"><div class="bilan">
       <p class="grand"><span>Encaissé en ${nomMois(auj).split(' ')[0]}</span><b>${euros(encaisse(mois))}</b>
         <small>${euros(encaisse(plusMois(mois + '-01', -1).slice(0, 7)))} le mois dernier</small></p>
       <a href="#echeances"><span>À encaisser</span><b>${euros(somme(impayes, (p) => p.amount))}</b>

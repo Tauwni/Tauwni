@@ -19,7 +19,7 @@ function ecranConnexion(message = '') {
   app.className = 'hors-ligne'
   app.innerHTML = html`<main class="connexion">
     <header><h1>Cleantatchop</h1><p>Services</p>
-      <img src="voiture.svg" alt="" width="360" height="200"></header>
+      <img src="voiture.jpg" alt="" width="1000" height="582"></header>
     <form id="form-connexion">
       <h2>${creation ? 'Créer un compte' : 'Se connecter'}</h2>
       <label>Nom<input id="nom" name="name" required minlength="2" maxlength="40" autocomplete="username" autocapitalize="words" value="${nom}"></label>

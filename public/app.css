@@ -37,11 +37,11 @@ button:disabled { opacity: .55; cursor: default }
 .chargement { display: grid; gap: 16px; justify-items: center; padding: 30vh 24px 0; text-align: center; color: var(--gris) }
 
 /* Connexion : du blanc au marine, comme le flyer */
-.hors-ligne { min-height: 100dvh; background: linear-gradient(#fff 170px, #9ccbee 290px, var(--bleu) 390px, var(--marine) 560px) }
-.connexion { display: grid; gap: 14px; max-width: 420px; margin: auto; padding: max(4vh, 24px) 20px 40px }
-.connexion header { text-align: center } .connexion img { display: block; width: min(300px, 84%); height: auto; margin: 10px auto 0 }
+.hors-ligne { min-height: 100dvh; background: linear-gradient(#fff 220px, #b9dcf5 360px, var(--bleu) 460px, var(--marine) 640px) }
+.connexion { display: grid; max-width: 420px; margin: auto; padding: max(4vh, 24px) 20px 40px }
+.connexion header { text-align: center } .connexion img { display: block; width: 100%; height: auto; margin: -6px auto 0; mix-blend-mode: multiply }
 .connexion h1 { font-size: clamp(46px, 15.5vw, 64px); line-height: .95 } .connexion header p { color: var(--bleu); font: 600 21px/1.2 var(--titre); letter-spacing: .34em; margin-right: -.34em; text-transform: uppercase }
-.connexion form { background: #fff; border-radius: 14px; padding: 24px 20px }
+.connexion form { position: relative; background: #fff; border-radius: 14px; padding: 24px 20px }
 
 /* Structure */
 .connecte { padding: 0 16px calc(170px + var(--bas)) }
@@ -75,7 +75,8 @@ section { margin-top: 26px }
 .filtres { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 10px; background: var(--bleu-pale) }
 .filtres button { flex: 1; padding-inline: 6px; font-weight: 500 } .filtres [aria-pressed=true] { background: var(--marine); color: #fff }
 
-/* Bilan de l'accueil */
+/* Bilan de l'accueil : la voiture est posée sur le bloc bleu */
+.voiture { display: block; width: min(250px, 66%); height: auto; margin: -62px 0 0 auto } .haut { position: relative; z-index: 1; pointer-events: none } .haut button { pointer-events: auto }
 .bilan { margin: 0 -16px; padding: 20px 16px; background: linear-gradient(160deg, var(--bleu), var(--marine) 62%); color: #fff; display: grid; gap: 16px }
 .bilan p, .bilan a { display: grid; text-decoration: none } .bilan b { font: italic 700 34px/1.1 var(--titre) } .bilan .grand b { font-size: 60px }
 .bilan small { color: #d3e4f3; font-size: 15px } .bilan .alerte { color: #ffb9ab; font-weight: 600 }
@@ -137,6 +138,7 @@ details { border-top: 1px solid var(--trait); margin-top: 16px } summary { paddi
   .marque { text-transform: uppercase; display: block; font: italic 700 31px/1.1 var(--titre); padding: 0 12px 20px }
   .cotes { padding-block: 0 }
   .ajouter { bottom: 32px; right: 40px }
+  .voiture { width: 300px; margin: -70px 40px 0 auto }
   .bilan { margin: 0; padding: 26px; border-radius: 14px }
 }
 @media (hover: hover) { .corps:hover, .historique button:hover { background: #f2f7fc } .principal:hover { background: #1d3b5c } }
