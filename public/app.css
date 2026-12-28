@@ -1,59 +1,61 @@
-@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) }
-@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(fonts/barlow-latin-500-normal.woff2) }
-@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) }
+@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url(fonts/montserrat-latin-400-normal.woff2) }
+@font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url(fonts/montserrat-latin-500-normal.woff2) }
+@font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url(fonts/montserrat-latin-600-normal.woff2) }
 @font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) }
-@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-style: italic; font-display: swap; src: url(fonts/barlow-condensed-latin-700-italic.woff2) }
 
 :root {
   color-scheme: light;
-  --vert: #0b3d2e; --vert-clair: #e4efe9; --jaune: #ffd21f; --encre: #13201b; --gris: #55655e;
-  --trait: #d9e0dc; --rouge: #b3261e; --ok: #1b6b4b; --fond: #fff;
+  --marine: #0d1f33; --bleu: #336a9c; --bleu-pale: #e3eff9; --eau: #8cc4ee; --encre: #0d1f33; --gris: #4d6076;
+  --trait: #d5dfe9; --rouge: #b3261e; --ok: #1b6b4b; --fond: #fff;
   --titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --bas: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
 html { -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.45 Barlow, system-ui, sans-serif; overflow-x: clip }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 15px/1.45 Montserrat, system-ui, sans-serif; overflow-x: clip }
 h1, h2, p, ul, ol, fieldset { margin: 0; padding: 0; border: 0 }
 ul, ol { list-style: none }
-h1, h2 { font-family: var(--titre); font-weight: 700; line-height: 1.1 }
-h1 { font-size: 34px } h2 { font-size: 23px }
+h1, h2 { font: italic 700 23px/1.1 var(--titre) }
+h1 { font-size: 36px; text-transform: uppercase }
 small { font-size: 13px; color: var(--gris) }
 a { color: inherit }
 button, input, select, textarea { font: inherit; color: inherit }
 button { cursor: pointer; border: 0; background: none; min-height: 44px; padding: 8px 14px; border-radius: 8px; touch-action: manipulation }
 button:disabled { opacity: .55; cursor: default }
-:focus-visible { outline: 3px solid var(--jaune); outline-offset: 1px; box-shadow: 0 0 0 1px var(--vert) }
+:focus-visible { outline: 3px solid var(--eau); outline-offset: 1px; box-shadow: 0 0 0 1px var(--marine) }
 .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 
-.principal { background: var(--vert); color: #fff; font-weight: 600; min-height: 50px; padding-inline: 22px }
-.secondaire { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--vert); color: var(--vert); font-weight: 600; white-space: nowrap }
+.principal { background: var(--marine); color: #fff; font-weight: 600; min-height: 50px; padding-inline: 22px }
+.secondaire { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--marine); color: var(--marine); font-weight: 600; white-space: nowrap }
 .danger { color: var(--rouge); border: 1.5px solid var(--rouge); font-weight: 600 }
-.lien { display: inline-block; color: var(--vert); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 11px 0 }
+.lien { display: inline-block; color: var(--marine); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 11px 0 }
 .rond { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; flex: none }
 .rouge { color: var(--rouge) } .vert { color: var(--ok) }
 .erreur { color: var(--rouge); font-weight: 500 } .erreur:empty { display: none }
 .chargement { display: grid; gap: 16px; justify-items: center; padding: 30vh 24px 0; text-align: center; color: var(--gris) }
 
-/* Connexion */
-.hors-ligne { min-height: 100dvh; background: var(--vert) }
-.connexion { display: grid; gap: 28px; max-width: 420px; margin: auto; padding: max(8vh, 32px) 20px 40px }
-.connexion header { color: #fff } .connexion img { margin-left: -10px } .connexion h1 { font-size: 46px; margin-bottom: 8px }
+/* Connexion : du blanc au marine, comme le flyer */
+.hors-ligne { min-height: 100dvh; background: linear-gradient(#fff 170px, #9ccbee 290px, var(--bleu) 390px, var(--marine) 560px) }
+.connexion { display: grid; gap: 14px; max-width: 420px; margin: auto; padding: max(4vh, 24px) 20px 40px }
+.connexion header { text-align: center } .connexion img { display: block; width: min(300px, 84%); height: auto; margin: 10px auto 0 }
+.connexion h1 { font-size: clamp(46px, 15.5vw, 64px); line-height: .95 } .connexion header p { color: var(--bleu); font: 600 21px/1.2 var(--titre); letter-spacing: .34em; margin-right: -.34em; text-transform: uppercase }
 .connexion form { background: #fff; border-radius: 14px; padding: 24px 20px }
 
 /* Structure */
 .connecte { padding: 0 16px calc(170px + var(--bas)) }
 .haut { display: flex; align-items: center; justify-content: space-between; padding: calc(14px + env(safe-area-inset-top, 0px)) 0 12px }
-#app > nav { position: fixed; z-index: 2; inset: auto 0 0; display: flex; background: var(--vert); color: #fff; padding: 4px 4px calc(4px + var(--bas)) }
-#app > nav a { flex: 1; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; text-decoration: none; font-size: 13px; font-weight: 500; border-radius: 8px; color: #cfe0d8 }
-#app > nav a[aria-current] { color: var(--jaune) }
+#app > nav { position: fixed; z-index: 2; inset: auto 0 0; display: flex; background: var(--marine); color: #fff; padding: 4px 4px calc(4px + var(--bas)) }
+#app > nav a { flex: 1; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; text-decoration: none; font: 600 15px/1 var(--titre); letter-spacing: .01em; border-radius: 8px; color: #bcd3e8 }
+#app > nav a[aria-current] { color: var(--eau) }
 .marque { display: none }
-.ajouter { position: fixed; z-index: 2; right: 16px; bottom: calc(78px + var(--bas)); display: flex; align-items: center; gap: 6px; min-height: 56px; padding: 0 20px 0 16px; border-radius: 28px; background: var(--jaune); color: var(--vert); font-weight: 600; font-size: 17px; box-shadow: 0 4px 14px rgb(11 61 46 / .3) }
+.ajouter { position: fixed; z-index: 2; right: 16px; bottom: calc(78px + var(--bas)); display: flex; align-items: center; gap: 6px; min-height: 56px; padding: 0 20px 0 16px; border-radius: 28px; background: var(--bleu); color: #fff; font-weight: 600; font-size: 16px; box-shadow: 0 4px 14px rgb(13 31 51 / .3) }
 
 /* Listes */
 section { margin-top: 26px }
-.titre { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--vert) }
+.titre h2 { font-size: 25px }
+.titre { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--marine) }
 .titre h2::first-letter { text-transform: uppercase }
 .titre span { font-weight: 600; white-space: nowrap }
 .ligne { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--trait) }
@@ -62,53 +64,53 @@ section { margin-top: 26px }
 .texte span { color: var(--gris); font-size: 15px } .texte .rouge { color: var(--rouge); font-weight: 500 } .multi { white-space: pre-line }
 .montant { display: grid; justify-items: end; flex: none; white-space: nowrap; font-variant-numeric: tabular-nums }
 .montant em { font-style: normal; font-size: 14px; font-weight: 500; color: #7a5600 } .montant .ok { color: var(--ok) } .montant .retard { color: var(--rouge) }
-.date { flex: none; width: 48px; display: grid; justify-items: center; padding: 5px 0; border-radius: 8px; background: var(--vert-clair); color: var(--vert); line-height: 1.1 }
-.date b { font: 700 25px/1 var(--titre) } .date small { color: inherit }
-.cotes { padding-block: 0 12px; display: flex; align-items: center; gap: 6px; margin-left: auto; padding-left: 10px; color: var(--vert) }
-.encaisser, .faire { background: var(--vert-clair); color: var(--vert); font-weight: 600 }
+.date { flex: none; width: 48px; display: grid; justify-items: center; padding: 5px 0; border-radius: 8px; background: var(--bleu-pale); color: var(--marine); line-height: 1.1 }
+.date b { font: italic 700 25px/1 var(--titre) } .date small { color: inherit }
+.cotes { padding-block: 0 12px; display: flex; align-items: center; gap: 6px; margin-left: auto; padding-left: 10px; color: var(--marine) }
+.encaisser, .faire { background: var(--bleu-pale); color: var(--marine); font-weight: 600 }
 .faire { display: flex; align-items: center; gap: 6px; margin: 0 0 12px 60px }
 .rien { padding: 20px 0; color: var(--gris) }
 .vide { padding: 9vh 0; max-width: 440px; display: grid; gap: 12px; justify-items: start } .vide h2 { font-size: 30px }
 .barre { display: flex; gap: 10px } .barre input { flex: 1 } .fin { justify-content: flex-end }
-.filtres { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 10px; background: var(--vert-clair) }
-.filtres button { flex: 1; padding-inline: 6px; font-weight: 500 } .filtres [aria-pressed=true] { background: var(--vert); color: #fff }
+.filtres { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 10px; background: var(--bleu-pale) }
+.filtres button { flex: 1; padding-inline: 6px; font-weight: 500 } .filtres [aria-pressed=true] { background: var(--marine); color: #fff }
 
 /* Bilan de l'accueil */
-.bilan { margin: 0 -16px; padding: 20px 16px; background: var(--vert); color: #fff; display: grid; gap: 16px }
-.bilan p, .bilan a { display: grid; text-decoration: none } .bilan b { font: 700 34px/1.1 var(--titre) } .bilan .grand b { font-size: 60px }
-.bilan small { color: #cfe0d8; font-size: 15px } .bilan .alerte { color: var(--jaune); font-weight: 600 }
+.bilan { margin: 0 -16px; padding: 20px 16px; background: linear-gradient(160deg, var(--bleu), var(--marine) 62%); color: #fff; display: grid; gap: 16px }
+.bilan p, .bilan a { display: grid; text-decoration: none } .bilan b { font: italic 700 34px/1.1 var(--titre) } .bilan .grand b { font-size: 60px }
+.bilan small { color: #d3e4f3; font-size: 15px } .bilan .alerte { color: #ffb9ab; font-weight: 600 }
 .bilan a { border-top: 1px solid #ffffff40; padding-top: 14px }
 
 /* Saisie */
 form { display: grid; gap: 16px }
 label { display: grid; gap: 5px; font-weight: 500 }
-input, select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #8a9a92; border-radius: 8px; background: #fff; font-weight: 400; font-size: 16px }
+input, select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #7f93a8; border-radius: 8px; background: #fff; font-weight: 400; font-size: 16px }
 input[type=date], input[type=time] { appearance: none; -webkit-appearance: none; text-align: left }
-textarea { resize: vertical } ::placeholder { color: #77857e }
-.gros { font: 700 28px/1.1 var(--titre) !important }
+textarea { resize: vertical } ::placeholder { color: #66788b }
+.gros { font: italic 700 28px/1.1 var(--titre) !important }
 fieldset { display: grid; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--trait) }
-legend { font: 700 21px/1.1 var(--titre); padding: 0 0 10px }
+legend { font: italic 700 21px/1.1 var(--titre); padding: 0 0 10px }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end }
 .choix, .raccourcis { display: flex; flex-wrap: wrap; gap: 8px }
 .choix label { display: block; position: relative; cursor: pointer }
 .choix input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; margin: 0; cursor: pointer }
-.choix span { display: grid; align-content: center; min-height: 46px; padding: 6px 14px; border: 1.5px solid #8a9a92; border-radius: 8px; overflow-wrap: anywhere }
-.choix :checked + span { background: var(--vert); border-color: var(--vert); color: #fff } .choix :checked + span small { color: #cfe0d8 }
-.choix :focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 1px; box-shadow: 0 0 0 1px var(--vert) }
-.raccourcis button { background: var(--vert-clair); color: var(--vert); font-weight: 500; overflow-wrap: anywhere }
+.choix span { display: grid; align-content: center; min-height: 46px; padding: 6px 14px; border: 1.5px solid #7f93a8; border-radius: 8px; overflow-wrap: anywhere }
+.choix :checked + span { background: var(--marine); border-color: var(--marine); color: #fff } .choix :checked + span small { color: #bcd3e8 }
+.choix :focus-visible + span { outline: 3px solid var(--eau); outline-offset: 1px; box-shadow: 0 0 0 1px var(--marine) }
+.raccourcis button { background: var(--bleu-pale); color: var(--marine); font-weight: 500; overflow-wrap: anywhere }
 #suggestions:empty, #vehicules:empty { display: none } #suggestions { display: grid; margin-top: -6px }
-#suggestions button { text-align: left; padding-inline: 12px; border-radius: 0; background: var(--vert-clair); border-bottom: 1px solid #fff }
+#suggestions button { text-align: left; padding-inline: 12px; border-radius: 0; background: var(--bleu-pale); border-bottom: 1px solid #fff }
 #bloc-unique { display: grid; gap: 12px }
 .echeancier { margin-top: 12px } .echeancier li { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-items: end; padding: 14px 0; border-top: 1px solid var(--trait) }
 .echeancier [data-retirer] { position: absolute; right: 0; bottom: 14px; color: var(--rouge) }
-.case { display: flex; align-items: center; gap: 10px; min-height: 48px } .case input { width: 24px; height: 24px; min-height: 0; accent-color: var(--vert) }
+.case { display: flex; align-items: center; gap: 10px; min-height: 48px } .case input { width: 24px; height: 24px; min-height: 0; accent-color: var(--marine) }
 #bilan-fois { font-weight: 600 }
 
 /* Panneaux */
-dialog { border: 0; padding: 0; color: inherit; background: #fff } dialog::backdrop { background: rgb(6 30 22 / .6) }
+dialog { border: 0; padding: 0; color: inherit; background: #fff } dialog::backdrop { background: rgb(6 16 28 / .6) }
 body:has(dialog[open]) { overflow: hidden }
 #feuille { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0 16px; overscroll-behavior: contain }
-#feuille > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px 16px; padding: calc(10px + env(safe-area-inset-top, 0px)) 8px 10px 16px; background: var(--vert); color: #fff }
+#feuille > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px 16px; padding: calc(10px + env(safe-area-inset-top, 0px)) 8px 10px 16px; background: var(--marine); color: #fff }
 #feuille h2 { font-size: 26px; overflow-wrap: anywhere }
 .actions { display: flex; gap: 10px; justify-content: flex-end } .actions .principal { flex: 1 }
 #feuille > form { padding-bottom: 0 } #feuille > form > .actions { position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px calc(12px + var(--bas)); background: #fff; border-top: 1px solid var(--trait) }
@@ -130,12 +132,12 @@ details { border-top: 1px solid var(--trait); margin-top: 16px } summary { paddi
 @media (min-width: 900px) {
   .connecte { padding: 0 40px 60px 264px } .connecte > :is(main, .haut) { max-width: 900px }
   #app > nav { inset: 0 auto 0 0; width: 224px; flex-direction: column; gap: 4px; padding: 24px 12px }
-  #app > nav a { flex: none; display: flex; justify-content: flex-start; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; font-size: 16px }
+  #app > nav a { flex: none; display: flex; justify-content: flex-start; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; font-size: 19px }
   #app > nav a[aria-current] { background: #ffffff1a }
-  .marque { display: block; font: 700 25px/1.1 var(--titre); padding: 0 12px 20px }
+  .marque { text-transform: uppercase; display: block; font: italic 700 31px/1.1 var(--titre); padding: 0 12px 20px }
   .cotes { padding-block: 0 }
   .ajouter { bottom: 32px; right: 40px }
   .bilan { margin: 0; padding: 26px; border-radius: 14px }
 }
-@media (hover: hover) { .corps:hover, .historique button:hover { background: #f4f8f6 } .principal:hover { background: #14553f } }
+@media (hover: hover) { .corps:hover, .historique button:hover { background: #f2f7fc } .principal:hover { background: #1d3b5c } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }

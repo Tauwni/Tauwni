@@ -1,11 +1,11 @@
 {
-  "name": "Carnet Detailing",
-  "short_name": "Carnet",
+  "name": "Cleantatchop",
+  "short_name": "Cleantatchop",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b3d2e",
-  "theme_color": "#0b3d2e",
+  "background_color": "#0d1f33",
+  "theme_color": "#0d1f33",
   "icons": [
     { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
     { "src": "/icone.svg", "sizes": "any", "type": "image/svg+xml" }

@@ -18,8 +18,8 @@ function ecranConnexion(message = '') {
   const nom = document.getElementById('nom')?.value ?? etat.user?.name ?? ''
   app.className = 'hors-ligne'
   app.innerHTML = html`<main class="connexion">
-    <header><img src="icone.svg" alt="" width="72" height="72"><h1>Carnet Detailing</h1>
-      <p>Tes clients, tes prestations et l'argent à encaisser, au même endroit.</p></header>
+    <header><h1>Cleantatchop</h1><p>Services</p>
+      <img src="voiture.svg" alt="" width="360" height="200"></header>
     <form id="form-connexion">
       <h2>${creation ? 'Créer un compte' : 'Se connecter'}</h2>
       <label>Nom<input id="nom" name="name" required minlength="2" maxlength="40" autocomplete="username" autocapitalize="words" value="${nom}"></label>
@@ -59,7 +59,7 @@ function afficher() {
   const actif = onglet()
   app.className = 'connecte'
   app.innerHTML = html`
-    <nav aria-label="Navigation"><b class="marque">Carnet Detailing</b>
+    <nav aria-label="Navigation"><b class="marque">Cleantatchop</b>
       ${ONGLETS.map(([id, nom]) => html`<a href="#${id}" ${actif === id ? html`aria-current="page"` : ''}>${icone(id)}<span>${nom}</span></a>`)}</nav>
     <header class="haut"><h1>${ONGLETS.find(([id]) => id === actif)[1]}</h1>
       <button data-action="compte" class="rond" aria-label="Mon compte">${icone('reglages')}</button></header>
